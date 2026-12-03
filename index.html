@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Schlagbaum</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #2dd4bf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for Schlagbaum</h1>
+    <p class="meta">
+      <strong>Effective Date:</strong> December 3, 2026 &middot;
+      <strong>Developer:</strong> Tomas Bartnykas &middot;
+      <strong>Apps Covered:</strong> Schlagbaum for Android (<code>com.barrier</code>) and Schlagbaum for iOS (<code>com.hotapps.Timer</code>)
+    </p>
+
+    <div class="callout">
+      <strong>Summary:</strong> Schlagbaum is a utility app for controlling a private FHEM-backed parking barrier. All location processing happens strictly on your device. We do not collect, transmit, store on external servers, sell, or share your personal data or location history.
+    </div>
+
+    <h2>1. Information Accessed and How It Is Used</h2>
+
+    <h3>a. Location Data (Precise &amp; Approximate, Foreground &amp; Optional Background Location)</h3>
+    <p>
+      Schlagbaum includes an optional <strong>Auto-open near barrier</strong> feature that can open the parking barrier automatically (or send a local notification) as you approach it.
+    </p>
+    <ul>
+      <li><strong>Foreground location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code> on Android; <em>When In Use</em> on iOS):</strong> Accessed only when you enable Auto-open near barrier, to calculate your real-time distance and driving approach speed toward the barrier on-device.</li>
+      <li><strong>Optional background location (<code>ACCESS_BACKGROUND_LOCATION</code> on Android; <em>Always</em> on iOS):</strong> Accessed only if you explicitly enable <em>Background geofencing (screen locked)</em> after viewing our in-app prominent disclosure and granting system permission. It registers an on-device OS geofence so the app can detect when you approach the barrier even when the app is closed or the phone screen is locked.</li>
+      <li><strong>Foreground location service (<code>FOREGROUND_SERVICE_LOCATION</code> on Android):</strong> When background geofencing is enabled and your device enters the outer approach geofence, Schlagbaum briefly runs a foreground service with a visible ongoing notification to obtain accurate GPS fixes so the barrier opens before you stop, then stops automatically once the barrier opens or you leave the area.</li>
+      <li><strong>Strictly on-device processing:</strong> Your GPS coordinates, speed, and geofence events are evaluated exclusively on your device in volatile memory. Location data is <strong>never</strong> uploaded to any server, never logged to analytics, never shared with third parties, and never used for advertising or tracking.</li>
+    </ul>
+
+    <h3>b. Account Credentials &amp; Controller Settings</h3>
+    <ul>
+      <li>Your FHEM username and password are stored locally on your device using platform-native encryption (Android Keystore AES-GCM on Android; iOS Keychain on iOS).</li>
+      <li>Credentials are transmitted exclusively over HTTPS directly to the configured FHEM barrier controller using HTTP Basic Authentication when you check gate status or open/close the barrier.</li>
+      <li>When using the built-in offline Test Mode (<code>test</code> / <code>test</code>), no network requests are made at all.</li>
+    </ul>
+
+    <h3>c. Optional Car Audio / Bluetooth Route Status</h3>
+    <ul>
+      <li>If you opt in to <em>Require car Bluetooth / Android Auto / CarPlay</em>, Schlagbaum checks the device's currently active audio output route on-device to verify you are connected to a car audio system before auto-opening.</li>
+      <li>Schlagbaum does not scan nearby Bluetooth devices, does not access Bluetooth addresses, and does not collect or transmit device identifiers.</li>
+    </ul>
+
+    <h3>d. Notifications</h3>
+    <ul>
+      <li>If granted, local notifications inform you when the barrier auto-opens, prompt you to open in Notify mode, or display the brief ongoing status while approaching the barrier in background mode. No push notification servers or third-party messaging SDKs are used.</li>
+    </ul>
+
+    <h2>2. Data Collection, Sharing, and Third-Party SDKs</h2>
+    <ul>
+      <li><strong>No analytics or advertising SDKs:</strong> Schlagbaum contains no third-party advertising networks, trackers, or behavioral analytics services.</li>
+      <li><strong>No sale or sharing of personal data:</strong> We do not collect, rent, sell, or share any personal or location data with third parties.</li>
+      <li><strong>Platform location services:</strong> On Android, on-device geofencing and location fixes use Google Play Services Location APIs; on iOS, they use Apple Core Location.</li>
+    </ul>
+
+    <h2>3. Data Retention and Deletion</h2>
+    <p>
+      Because Schlagbaum does not operate any backend user database or store your data on developer-controlled servers, all stored settings and encrypted credentials reside solely on your device:
+    </p>
+    <ul>
+      <li>You can disable <strong>Auto-open near barrier</strong> or revoke Location permission at any time in the app Settings or your device's system Settings.</li>
+      <li>You can delete all locally stored credentials and preferences immediately by clearing the app's storage or uninstalling the app from your device.</li>
+    </ul>
+
+    <h2>4. Security</h2>
+    <p>
+      Local credentials are protected with Android Keystore encryption (Android) and Keychain Services (iOS). All communication with the FHEM barrier controller uses HTTPS encryption in transit.
+    </p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      Schlagbaum is a residential parking barrier utility and is not directed to children under the age of 13. We do not knowingly collect personal information from children.
+    </p>
+
+    <h2>6. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will be posted on this page with an updated Effective Date.
+    </p>
+
+    <h2>7. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy or how Schlagbaum handles data, please contact the developer:
+    </p>
+    <ul>
+      <li><strong>Developer:</strong> Tomas Bartnykas</li>
+      <li><strong>Email:</strong> <a href="mailto:tomas.bartnykas@gmail.com">tomas.bartnykas@gmail.com</a></li>
+    </ul>
+
+    <footer>
+      &copy; 2026 Tomas Bartnykas &middot; Schlagbaum Privacy Policy
+    </footer>
+  </main>
+</body>
+</html>
